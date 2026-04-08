@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-5">Лабораторная: криптография в ASP.NET Core</h1>
+    <p class="lead">Два задания — отдельные страницы в меню.</p>
+</div>
+
+<div class="row g-3 justify-content-center">
+    <div class="col-md-5">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h5">Задание 1 — Bouncy Castle</h2>
+                <p class="card-text">AES-256-CBC, ввод текста и отображение зашифрованных / расшифрованных данных.</p>
+                <a class="btn btn-primary" asp-controller="BouncyCastle" asp-action="Index">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h5">Задание 2 — Libsodium</h2>
+                <p class="card-text">Пакет Sodium.Core: SecretBox, интерфейс шифрования пользовательских данных.</p>
+                <a class="btn btn-primary" asp-controller="Libsodium" asp-action="Index">Открыть</a>
+            </div>
+        </div>
+    </div>
+</div>

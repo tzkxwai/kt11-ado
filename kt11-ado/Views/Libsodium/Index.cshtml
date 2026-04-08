@@ -1,0 +1,42 @@
+@model kt11_ado.Models.CryptoPageViewModel
+@{
+    ViewData["Title"] = "Libsodium (SecretBox)";
+}
+
+<h1 class="mb-3">Задание 2: Libsodium (Sodium.Core)</h1>
+<p class="text-muted">
+    Симметричное шифрование <code>SecretBox</code> (XSalsa20-Poly1305): одноразовый nonce и аутентифицированный шифротекст.
+    На NuGet используется пакет <strong>Sodium.Core</strong> (современное имя проекта libsodium-core).
+</p>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+}
+
+<form asp-action="Index" method="post" class="mb-4">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label asp-for="Text" class="form-label"></label>
+        <textarea asp-for="Text" class="form-control" rows="4" placeholder="Для шифрования — текст; для расшифровки — Base64 из этой страницы"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" type="password" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <button type="submit" name="operation" value="encrypt" class="btn btn-primary">Зашифровать</button>
+        <button type="submit" name="operation" value="decrypt" class="btn btn-secondary">Расшифровать</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Result))
+{
+    <h2 class="h5">Результат</h2>
+    <pre class="p-3 bg-light border rounded" style="white-space: pre-wrap; word-break: break-all;">@Model.Result</pre>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,39 @@
+@model kt11_ado.Models.CryptoPageViewModel
+@{
+    ViewData["Title"] = "AES (Bouncy Castle)";
+}
+
+<h1 class="mb-3">Задание 1: AES через Bouncy Castle</h1>
+<p class="text-muted">Шифрование AES-256-CBC с случайным IV (IV добавляется к шифротексту). Ключ из пароля получается через SHA-256.</p>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+}
+
+<form asp-action="Index" method="post" class="mb-4">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label asp-for="Text" class="form-label"></label>
+        <textarea asp-for="Text" class="form-control" rows="4" placeholder="Для шифрования — обычный текст; для расшифровки — Base64 из этого приложения"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" type="password" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <button type="submit" name="operation" value="encrypt" class="btn btn-primary">Зашифровать</button>
+        <button type="submit" name="operation" value="decrypt" class="btn btn-secondary">Расшифровать</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Result))
+{
+    <h2 class="h5">Результат</h2>
+    <pre class="p-3 bg-light border rounded" style="white-space: pre-wrap; word-break: break-all;">@Model.Result</pre>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
